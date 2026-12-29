@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact VELOURA. Luxury Beauty Parlor & Salon — Book appointments, compare Indian Rupee (₹) bridal packages, and visit our New Delhi, Mumbai, and Bengaluru studios.">
+<title>Contact Us | VELOURA. Luxury Beauty Parlor &amp; Salon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090b0d;
+    --panel: #101316;
+    --panel-2: #161a1e;
+    --text: #f6f4f0;
+    --muted: #a9b0b3;
+    --gold: #d8b46c;
+    --gold-soft: rgba(216, 180, 108, 0.16);
+    --line: rgba(246, 244, 240, 0.11);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+
+  .container {
+    width: min(1180px, 90%);
+    margin: auto;
+  }
+
+  /* ===== Synchronized Sticky Header ===== */
+  .navbar {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 120;
+    padding: 0 5%;
+    background: rgba(9, 11, 13, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .logo span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .navlinks {
+    display: flex;
+    gap: 26px;
+    align-items: center;
+  }
+
+  .nav-link {
+    color: #d7dcd9;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    position: relative;
+    padding: 6px 0;
+    transition: color 0.25s ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--gold);
+  }
+
+  .nav-link.active::after,
+  .nav-link:hover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--gold);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: #090b0d;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(216, 180, 108, 0.24);
+  }
+
+  .btn.outline {
+    background: transparent;
+    color: var(--text);
+    border-color: rgba(246, 244, 240, 0.28);
+  }
+
+  .btn.outline:hover {
+    background: var(--gold-soft);
+    border-color: var(--gold);
+    color: var(--gold);
+    box-shadow: none;
+  }
+
+  .menu-btn {
+    display: none;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--text);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  /* ===== Mobile Drawer ===== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 6, 8, 0.78);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-drawer {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: min(330px, 86vw);
+    height: 100vh;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+    z-index: 220;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    transition: right 0.32s ease;
+  }
+
+  .mobile-drawer.open {
+    right: 0;
+  }
+
+  .drawer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .drawer-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .drawer-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .drawer-nav a {
+    border-bottom: 1px solid rgba(246, 244, 240, 0.07);
+    color: var(--text);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    padding: 8px 0;
+  }
+
+  .drawer-nav a.active,
+  .drawer-nav a:hover {
+    color: var(--gold);
+  }
+
+  /* ===== Typography & Sections ===== */
+  .eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", serif;
+    line-height: 1.05;
+    font-weight: 600;
+  }
+
+  h1 em, h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .contact-hero {
+    position: relative;
+    padding: 96px 0 78px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .contact-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 24%;
+    opacity: 0.34;
+  }
+
+  .contact-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 82% 20%, rgba(216, 180, 108, 0.16), transparent 44%),
+      linear-gradient(90deg, rgba(9, 11, 13, 0.96) 0%, rgba(9, 11, 13, 0.82) 55%, rgba(9, 11, 13, 0.64) 100%),
+      linear-gradient(0deg, var(--bg) 0%, transparent 28%);
+  }
+
+  .contact-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+
+  .contact-hero h1 {
+    font-size: clamp(46px, 6.4vw, 78px);
+    margin-bottom: 16px;
+  }
+
+  .contact-hero p {
+    color: #d6dcd9;
+    max-width: 560px;
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .section {
+    padding: 92px 0;
+  }
+
+  .section-alt {
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 38px;
+    flex-wrap: wrap;
+  }
+
+  .section-head h2 {
+    font-size: clamp(36px, 4.8vw, 56px);
+    max-width: 580px;
+  }
+
+  .section-head p {
+    color: var(--muted);
+    max-width: 410px;
+    font-size: 14.5px;
+  }
+
+  /* ===== Form & Concierge Grid ===== */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .form-card,
+  .info-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 34px;
+  }
+
+  .form-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .field textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .tariff-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    border: 1px solid rgba(216, 180, 108, 0.35);
+    font-size: 13.5px;
+  }
+
+  .tariff-bar strong {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    color: var(--gold);
+  }
+
+  .side-stack {
+    display: grid;
+    gap: 20px;
+  }
+
+  .info-list {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .info-list strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(246, 244, 240, 0.08);
+    font-size: 13.5px;
+  }
+
+  .hours-row:last-child { border-bottom: 0; }
+  .hours-row span:last-child { color: var(--gold); font-weight: 600; }
+
+  /* ===== Studio Cards ===== */
+  .cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .studio-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .studio-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(216, 180, 108, 0.55);
+  }
+
+  .card-media {
+    height: 195px;
+    overflow: hidden;
+    background: var(--panel-2);
+  }
+
+  .card-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .city-tag {
+    color: var(--gold);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .card-body h3 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .card-body p {
+    color: var(--muted);
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+
+  .card-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(246, 244, 240, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .link-btn {
+    background: none;
+    border: 0;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .link-btn:hover { text-decoration: underline; }
+
+  /* ===== Bridal & Party Table ===== */
+  .table-wrap {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow-x: auto;
+  }
+
+  table.pkg-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 720px;
+    text-align: left;
+  }
+
+  .pkg-table th,
+  .pkg-table td {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+    vertical-align: middle;
+  }
+
+  .pkg-table thead th {
+    background: var(--panel-2);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    font-weight: 600;
+  }
+
+  .pkg-table thead th.feature-col {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--gold);
+  }
+
+  .pkg-table thead th.highlight-col {
+    background: rgba(216, 180, 108, 0.12);
+    border-top: 2px solid var(--gold);
+  }
+
+  .pkg-table tbody tr:last-child td { border-bottom: 0; }
+
+  .pkg-price-row td {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .check-gold { color: var(--gold); font-weight: 700; }
+  .dash-muted { color: #6b7275; }
+
+  /* ===== FAQ Accordion ===== */
+  .faq-list {
+    max-width: 840px;
+    margin: auto;
+    display: grid;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+  }
+
+  .faq-item.open { border-color: rgba(216, 180, 108, 0.55); }
+
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: 0;
+    color: var(--text);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    text-align: left;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .faq-icon {
+    color: var(--gold);
+    font-size: 24px;
+    line-height: 1;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+
+  .faq-a p {
+    padding: 0 24px 22px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .faq-item.open .faq-a { max-height: 240px; }
+
+  /* ===== Footer ===== */
+  .footer {
+    padding: 58px 0 28px;
+    background: #060709;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .footer p {
+    color: var(--muted);
+    font-size: 13.5px;
+    max-width: 340px;
+    margin-top: 12px;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 22px;
+    color: #7c8488;
+    font-size: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== Modal & Toast ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 6, 8, 0.84);
+    backdrop-filter: blur(8px);
+    z-index: 320;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 540px;
+    background: var(--panel);
+    border: 1px solid rgba(216, 180, 108, 0.35);
+    border-radius: 18px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 400;
+    max-width: min(420px, 90vw);
+    background: var(--panel-2);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .toast strong {
+    display: block;
+    color: var(--gold);
+    font-size: 13.5px;
+    margin-bottom: 2px;
+  }
+
+  .toast span {
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 940px) {
+    .contact-layout, .cards-3 { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 860px) {
+    .navlinks, .navbar > .btn { display: none; }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  }
+
+  @media (max-width: 620px) {
+    .section { padding: 68px 0; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-card, .info-card { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Synchronized Header -->
+  <header class="navbar">
+    <a class="logo" href="index.html">VEL<span>OURA.</span></a>
+    <nav class="navlinks" aria-label="Primary Navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="services.html">Services</a>
+      <a class="nav-link" href="work.html">Our Work</a>
+      <a class="nav-link" href="about.html">About</a>
+      <a class="nav-link active" href="contact.html">Contact Us</a>
+    </nav>
+    <button class="btn" type="button" onclick="openBooking('Bridal Couture Suite')">Book Now ↗</button>
+    <button class="menu-btn" id="openDrawer" aria-label="Open navigation menu">☰</button>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <div class="drawer-top">
+      <a class="logo" href="index.html">VEL<span>OURA.</span></a>
+      <button class="drawer-close" id="closeDrawer" aria-label="Close navigation menu">×</button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Our Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact Us</a>
+    </nav>
+    <button class="btn" type="button" style="margin-top:auto;" onclick="closeDrawer(); openBooking('Signature Glow Facial');">Book Now ↗</button>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section class="contact-hero">
+      <img class="contact-hero-bg" src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=85" alt="VELOURA luxury salon concierge">
+      <div class="contact-hero-scrim"></div>
+      <div class="container">
+        <div class="contact-hero-inner">
+          <span class="eyebrow">Concierge &amp; Reservations · India</span>
+          <h1>Begin your <em>radiance</em> ritual.</h1>
+          <p>Request a salon chair, bridal suite trial, or bespoke consultation across our New Delhi, Mumbai, and Bengaluru studios with transparent ₹ tariffs.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#inquiry-form">Book Appointment ↗</a>
+            <a class="btn outline" href="#studios">Studio Addresses</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appointment Form & Concierge Info -->
+    <section class="section" id="inquiry-form">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="form-card">
+            <span class="eyebrow">Appointment &amp; Inquiry</span>
+            <h2 style="font-size:40px;">Reserve your session.</h2>
+            <form class="form-grid" id="contactForm">
+              <div class="form-row">
+                <div class="field">
+                  <label for="fullName">Full Name</label>
+                  <input type="text" id="fullName" placeholder="Aarohi Mehta" required>
+                </div>
+                <div class="field">
+                  <label for="phoneInput">Phone / WhatsApp</label>
+                  <input type="tel" id="phoneInput" placeholder="+91 98111 22334" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="studioSelect">Preferred Studio</label>
+                  <select id="studioSelect">
+                    <option value="Connaught Place, New Delhi">Connaught Place, New Delhi</option>
+                    <option value="Bandra West, Mumbai">Bandra West, Mumbai</option>
+                    <option value="Indiranagar, Bengaluru">Indiranagar, Bengaluru</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="packageSelect">Service / Package (₹)</label>
+                  <select id="packageSelect">
+                    <option value="Velvet Balayage" data-price="₹12,500">Velvet Balayage — ₹12,500</option>
+                    <option value="Keratin & Gloss" data-price="₹7,800">Keratin &amp; Gloss — ₹7,800</option>
+                    <option value="Signature Glow Facial" data-price="₹6,800">Signature Glow Facial — ₹6,800</option>
+                    <option value="Bridal Couture Suite" data-price="₹22,000">Bridal Couture Suite — ₹22,000</option>
+                    <option value="Royal Bridal Atelier" data-price="₹45,000">Royal Bridal Atelier — ₹45,000</option>
+                    <option value="Imperial Atelier" data-price="₹85,000">Imperial Atelier — ₹85,000</option>
+                    <option value="Russian Gel Manicure" data-price="₹2,900">Russian Gel Manicure — ₹2,900</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="dateInput">Preferred Date</label>
+                  <input type="date" id="dateInput" required>
+                </div>
+                <div class="field">
+                  <label for="timeInput">Preferred Slot</label>
+                  <select id="timeInput">
+                    <option>10:30 AM</option>
+                    <option>1:00 PM</option>
+                    <option>3:30 PM</option>
+                    <option>6:00 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="tariff-bar">
+                <span>Estimated Package Tariff</span>
+                <strong id="priceDisplay">₹12,500</strong>
+              </div>
+
+              <div class="field">
+                <label for="notesInput">Notes / Bridal Requirements</label>
+                <textarea id="notesInput" placeholder="Share event dates, venue details, or skin &amp; hair notes..."></textarea>
+              </div>
+
+              <button class="btn" type="submit">Send Booking Request ↗</button>
+            </form>
+          </div>
+
+          <div class="side-stack">
+            <div class="info-card">
+              <span class="eyebrow">Direct Concierge</span>
+              <h3 style="font-size:32px; margin-bottom:12px;">Speak with our desk.</h3>
+              <ul class="info-list">
+                <li>
+                  <strong>Bridal &amp; VIP Desk</strong>
+                  +91 11 4088 9200 · concierge@veloura.in
+                </li>
+                <li>
+                  <strong>Signature Tariffs (INR)</strong>
+                  Gel Manicure ₹2,900 · Facial ₹6,800 · Keratin ₹7,800 · Balayage ₹12,500 · Bridal ₹22,000+
+                </li>
+                <li>
+                  <strong>Private Suites</strong>
+                  Available for brides, families, and editorial shoots with prior notice.
+                </li>
+              </ul>
+            </div>
+
+            <div class="info-card">
+              <span class="eyebrow">Sanctuary Hours</span>
+              <h3 style="font-size:32px; margin-bottom:10px;">Open daily.</h3>
+              <div class="hours-row"><span>Tuesday – Friday</span><span>10:00 AM – 8:30 PM</span></div>
+              <div class="hours-row"><span>Saturday – Sunday</span><span>9:30 AM – 9:00 PM</span></div>
+              <div class="hours-row"><span>Monday (Bridal)</span><span>11:00 AM – 6:00 PM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Cards -->
+    <section class="section section-alt" id="studios">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Flagship Sanctuaries</span>
+            <h2>Our studios across India.</h2>
+          </div>
+          <p>Click Select on any studio card to pre-fill your appointment form above.</p>
+        </div>
+
+        <div class="cards-3">
+          <article class="studio-card">
+            <div class="card-media"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=85" alt="Connaught Place New Delhi"></div>
+            <div class="card-body">
+              <span class="city-tag">New Delhi</span>
+              <h3>Connaught Place</h3>
+              <p>Block B, Suite 14, Connaught Place, New Delhi 110001 · Valet &amp; bridal lounge.</p>
+              <div class="card-foot"><span>+91 11 4088 9200</span><button class="link-btn" type="button" onclick="selectStudio('Connaught Place, New Delhi')">Select ↗</button></div>
+            </div>
+          </article>
+
+          <article class="studio-card">
+            <div class="card-media"><img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=85" alt="Bandra West Mumbai"></div>
+            <div class="card-body">
+              <span class="city-tag">Mumbai</span>
+              <h3>Bandra West</h3>
+              <p>16th Road, Pali Hill Lane, Bandra West, Mumbai 400050 · Color bar &amp; skin suite.</p>
+              <div class="card-foot"><span>+91 22 6814 5500</span><button class="link-btn" type="button" onclick="selectStudio('Bandra West, Mumbai')">Select ↗</button></div>
+            </div>
+          </article>
+
+          <article class="studio-card">
+            <div class="card-media"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=85" alt="Indiranagar Bengaluru"></div>
+            <div class="card-body">
+              <span class="city-tag">Bengaluru</span>
+              <h3>Indiranagar</h3>
+              <p>12th Main Road, Indiranagar, Bengaluru 560038 · Botanical spa &amp; nail atelier.</p>
+              <div class="card-foot"><span>+91 80 4902 7710</span><button class="link-btn" type="button" onclick="selectStudio('Indiranagar, Bengaluru')">Select ↗</button></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bridal & Party Pricing Table (₹) -->
+    <section class="section" id="packages-table">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Package Tariffs</span>
+            <h2>Bridal &amp; party pricing (₹).</h2>
+          </div>
+          <p>Compare our celebration tiers and reserve directly in Indian Rupees.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="pkg-table">
+            <thead>
+              <tr>
+                <th class="feature-col">Inclusions</th>
+                <th>Soleil Bride</th>
+                <th class="highlight-col">Veloura Couture</th>
+                <th>Imperial Atelier</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="pkg-price-row">
+                <td style="font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; color:var(--muted); font-weight:600;">Tariff</td>
+                <td>₹22,000</td>
+                <td style="background:rgba(216,180,108,0.06);">₹45,000</td>
+                <td>₹85,000</td>
+              </tr>
+              <tr>
+                <td>HD / Airbrush Makeup &amp; Hair</td>
+                <td><span class="check-gold">✓</span> 1 Bride</td>
+                <td style="background:rgba(216,180,108,0.06);"><span class="check-gold">✓</span> 1 Bride + 2 Guests</td>
+                <td><span class="check-gold">✓</span> 1 Bride + 5 Guests</td>
+              </tr>
+              <tr>
+                <td>Pre-Wedding Glow Facial &amp; Trial</td>
+                <td><span class="dash-muted">—</span></td>
+                <td style="background:rgba(216,180,108,0.06);"><span class="check-gold">✓</span> Included</td>
+                <td><span class="check-gold">✓</span> Included</td>
+              </tr>
+              <tr>
+                <td>On-Location Reception Standby</td>
+                <td><span class="dash-muted">—</span></td>
+                <td style="background:rgba(216,180,108,0.06);"><span class="dash-muted">—</span></td>
+                <td><span class="check-gold">✓</span> Full Day</td>
+              </tr>
+              <tr>
+                <td>Reserve Tier</td>
+                <td><button class="btn outline" type="button" onclick="openBooking('Bridal Couture Suite')">Book ↗</button></td>
+                <td style="background:rgba(216,180,108,0.06);"><button class="btn" type="button" onclick="openBooking('Royal Bridal Atelier')">Book ↗</button></td>
+                <td><button class="btn outline" type="button" onclick="openBooking('Imperial Atelier')">Book ↗</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head" style="justify-content:center; text-align:center;">
+          <div>
+            <span class="eyebrow">Concierge FAQ</span>
+            <h2>Frequently asked questions.</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q" type="button">
+              <span>How do I confirm a bridal booking in ₹?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Submit the request form or click Book on any package above. Our concierge desk locks your date after a brief consultation call.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Can I reschedule my appointment across cities?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. Standard studio sessions may be rescheduled up to 24 hours ahead; bridal suite reservations require 7 days' notice.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" type="button">
+              <span>Do your artists travel for destination weddings?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-a">
+              <p>Yes. Our senior bridal team travels across India and destination venues with custom travel estimates shared upfront.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Synchronized Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a class="logo" href="index.html">VEL<span>OURA.</span></a>
+          <p>Luxury beauty parlor &amp; salon in India. All tariffs displayed in Indian Rupees (₹).</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="services.html">Services</a>
+          <a class="nav-link" href="work.html">Our Work</a>
+          <a class="nav-link" href="about.html">About</a>
+          <a class="nav-link active" href="contact.html">Contact Us</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 VELOURA. All rights reserved.</span>
+        <span>New Delhi · Mumbai · Bengaluru</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pre-Filled Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingHeading">
+    <div class="modal">
+      <button class="modal-close" type="button" id="closeBooking" aria-label="Close booking modal">×</button>
+      <span class="eyebrow">Instant Booking</span>
+      <h3 id="bookingHeading" style="font-size:36px;">Reserve your chair</h3>
+      <form class="form-grid" id="bookingForm">
+        <div class="field">
+          <label for="mService">Selected Ritual / Package (₹)</label>
+          <select id="mService">
+            <option value="Velvet Balayage" data-price="₹12,500">Velvet Balayage — ₹12,500</option>
+            <option value="Keratin & Gloss" data-price="₹7,800">Keratin &amp; Gloss — ₹7,800</option>
+            <option value="Signature Glow Facial" data-price="₹6,800">Signature Glow Facial — ₹6,800</option>
+            <option value="Bridal Couture Suite" data-price="₹22,000">Bridal Couture Suite — ₹22,000</option>
+            <option value="Royal Bridal Atelier" data-price="₹45,000">Royal Bridal Atelier — ₹45,000</option>
+            <option value="Imperial Atelier" data-price="₹85,000">Imperial Atelier — ₹85,000</option>
+            <option value="Russian Gel Manicure" data-price="₹2,900">Russian Gel Manicure — ₹2,900</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="mDate">Date</label>
+            <input type="date" id="mDate" required>
+          </div>
+          <div class="field">
+            <label for="mTime">Time</label>
+            <select id="mTime">
+              <option>10:30 AM</option>
+              <option>1:00 PM</option>
+              <option>3:30 PM</option>
+              <option>6:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mName">Full Name</label>
+          <input type="text" id="mName" placeholder="Simran Kaur" required>
+        </div>
+        <div class="tariff-bar">
+          <span>Estimated Tariff</span>
+          <strong id="mPrice">₹22,000</strong>
+        </div>
+        <button class="btn" type="submit">Confirm Reservation ↗</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <strong id="toastTitle">Reservation Requested</strong>
+    <span id="toastText">Our concierge team will confirm your slot shortly.</span>
+  </div>
+
+  <script>
+    // Mobile drawer
+    const drawer = document.getElementById('mobileDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    function openDrawer() {
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('openDrawer').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    // Date defaults
+    const dateInput = document.getElementById('dateInput');
+    const mDate = document.getElementById('mDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+    mDate.min = today;
+    mDate.value = today;
+
+    // Live ₹ tariff preview on main form
+    const packageSelect = document.getElementById('packageSelect');
+    const priceDisplay = document.getElementById('priceDisplay');
+    packageSelect.addEventListener('change', () => {
+      priceDisplay.textContent = packageSelect.options[packageSelect.selectedIndex].dataset.price;
+    });
+
+    // Studio card selection
+    const studioSelect = document.getElementById('studioSelect');
+    function selectStudio(cityLabel) {
+      studioSelect.value = cityLabel;
+      document.getElementById('inquiry-form').scrollIntoView({ behavior: 'smooth' });
+      showToast('Studio Selected', `Switched booking to ${cityLabel}.`);
+    }
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.querySelector('.faq-q').addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Toast notification
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(title, text) {
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastText').textContent = text;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 4200);
+    }
+
+    // Contact form submit
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const studio = studioSelect.value;
+      const pkg = packageSelect.value;
+      const price = packageSelect.options[packageSelect.selectedIndex].dataset.price;
+      const date = dateInput.value;
+      showToast('Request Received', `${name}, ${pkg} (${price}) at ${studio} on ${date} is queued for concierge confirmation.`);
+      e.target.reset();
+      dateInput.value = today;
+      priceDisplay.textContent = packageSelect.options[packageSelect.selectedIndex].dataset.price;
+    });
+
+    // Booking modal
+    const bookingModal = document.getElementById('bookingModal');
+    const mService = document.getElementById('mService');
+    const mPrice = document.getElementById('mPrice');
+
+    function syncModalPrice() {
+      mPrice.textContent = mService.options[mService.selectedIndex].dataset.price;
+    }
+    mService.addEventListener('change', syncModalPrice);
+
+    function openBooking(serviceName) {
+      const opt = Array.from(mService.options).find(o => o.value === serviceName);
+      if (opt) mService.value = serviceName;
+      syncModalPrice();
+      bookingModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeBooking() {
+      bookingModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.getElementById('closeBooking').addEventListener('click', closeBooking);
+    bookingModal.addEventListener('click', e => { if (e.target === bookingModal) closeBooking(); });
+
+    document.getElementById('bookingForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('mName').value.trim();
+      const service = mService.value;
+      const price = mService.options[mService.selectedIndex].dataset.price;
+      const date = mDate.value;
+      const time = document.getElementById('mTime').value;
+      closeBooking();
+      showToast('Chair Reserved', `${name}, ${service} (${price}) requested for ${date} at ${time}.`);
+      e.target.reset();
+      mDate.value = today;
+      syncModalPrice();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeBooking();
+        closeDrawer();
+      }
+    });
+  </script>
+</body>
+</html>
